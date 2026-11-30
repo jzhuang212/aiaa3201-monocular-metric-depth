@@ -1,0 +1,45 @@
+{
+  "frames": 70,
+  "fps": 24.0,
+  "valid_flow_fraction": 0.8937879931561996,
+  "flow_fusion_cpu_ms_per_frame": 173.1785414285176,
+  "normalization_rule": "dav2_flow_fused reuses exact dav2 clip-wide p2/p98 bounds per course \u00a76.2",
+  "dav2_bounds_p2_p98": [
+    0.0,
+    2.4438510274887078
+  ],
+  "vda_bounds_p2_p98": [
+    0.0,
+    4.909563636779783
+  ],
+  "video_codecs": {
+    "depth": "mp4v",
+    "bokeh": "mp4v"
+  },
+  "depth_diagnostics": {
+    "dav2": {
+      "mean_abs_frame_change": 0.10369609296321869,
+      "mean_flow_warped_error": 0.013282447553955126,
+      "p95_flow_warped_error": 0.015599786676466465,
+      "mean_spatial_grad": 0.21100200733968189
+    },
+    "dav2_flow_fused": {
+      "mean_abs_frame_change": 0.10313937813043594,
+      "mean_flow_warped_error": 0.011962052596651989,
+      "p95_flow_warped_error": 0.013889670185744761,
+      "mean_spatial_grad": 0.2118687765938895
+    },
+    "vda": {
+      "mean_abs_frame_change": 0.10306275635957718,
+      "mean_flow_warped_error": 0.010659805606996668,
+      "p95_flow_warped_error": 0.012515855021774769,
+      "mean_spatial_grad": 0.21094016560486384
+    }
+  },
+  "bokeh_bg_flow_warped_rgb_l1": {
+    "original_rgb_floor": 1.7523776672888494,
+    "dav2_bokeh": 1.1753777377847312,
+    "dav2_flow_fused_bokeh": 1.1456458870915398,
+    "vda_bokeh": 1.1419350021127341
+  }
+}

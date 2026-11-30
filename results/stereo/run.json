@@ -1,0 +1,132 @@
+{
+  "opencv": "4.11.0",
+  "numpy": "1.26.4",
+  "num_disparities": 128,
+  "block_size": 5,
+  "invalid_rule": "Nonfinite or disparity <= 0. MAE excludes invalid predictions; coverage reported separately.",
+  "timing": "CPU matching only; excludes I/O, depth conversion and plotting",
+  "scenes": 15,
+  "all_15_scenes_present": true,
+  "per_scene_metrics": [
+    {
+      "scene": "Adirondack",
+      "mae_valid_predictions_px": 1.1401480436325073,
+      "valid_prediction_fraction_on_gt": 0.7558590998484157,
+      "gt_valid_pixels": 354918,
+      "evaluated_pixels": 268268,
+      "match_seconds": 0.06519485008902848
+    },
+    {
+      "scene": "ArtL",
+      "mae_valid_predictions_px": 2.791473388671875,
+      "valid_prediction_fraction_on_gt": 0.4302077145150028,
+      "gt_valid_pixels": 95949,
+      "evaluated_pixels": 41278,
+      "match_seconds": 0.010226611979305744
+    },
+    {
+      "scene": "Jadeplant",
+      "mae_valid_predictions_px": 6.739755153656006,
+      "valid_prediction_fraction_on_gt": 0.5797124783646627,
+      "gt_valid_pixels": 322967,
+      "evaluated_pixels": 187228,
+      "match_seconds": 0.03918712097220123
+    },
+    {
+      "scene": "Motorcycle",
+      "mae_valid_predictions_px": 1.1700025796890259,
+      "valid_prediction_fraction_on_gt": 0.7890641249275498,
+      "gt_valid_pixels": 360593,
+      "evaluated_pixels": 284531,
+      "match_seconds": 0.047682723961770535
+    },
+    {
+      "scene": "MotorcycleE",
+      "mae_valid_predictions_px": 1.984498381614685,
+      "valid_prediction_fraction_on_gt": 0.6224191817367503,
+      "gt_valid_pixels": 360593,
+      "evaluated_pixels": 224440,
+      "match_seconds": 0.0442392120603472
+    },
+    {
+      "scene": "Piano",
+      "mae_valid_predictions_px": 1.250122308731079,
+      "valid_prediction_fraction_on_gt": 0.7541027919491446,
+      "gt_valid_pixels": 321854,
+      "evaluated_pixels": 242711,
+      "match_seconds": 0.03802370186895132
+    },
+    {
+      "scene": "PianoL",
+      "mae_valid_predictions_px": 6.7423624992370605,
+      "valid_prediction_fraction_on_gt": 0.4911668023389487,
+      "gt_valid_pixels": 321854,
+      "evaluated_pixels": 158084,
+      "match_seconds": 0.03663479792885482
+    },
+    {
+      "scene": "Pipes",
+      "mae_valid_predictions_px": 1.95560622215271,
+      "valid_prediction_fraction_on_gt": 0.7298166444717116,
+      "gt_valid_pixels": 343922,
+      "evaluated_pixels": 251000,
+      "match_seconds": 0.04004802298732102
+    },
+    {
+      "scene": "Playroom",
+      "mae_valid_predictions_px": 1.251672625541687,
+      "valid_prediction_fraction_on_gt": 0.7023969904171221,
+      "gt_valid_pixels": 314728,
+      "evaluated_pixels": 221064,
+      "match_seconds": 0.04111420107074082
+    },
+    {
+      "scene": "Playtable",
+      "mae_valid_predictions_px": 1.21949303150177,
+      "valid_prediction_fraction_on_gt": 0.7490429021361314,
+      "gt_valid_pixels": 306395,
+      "evaluated_pixels": 229503,
+      "match_seconds": 0.04038555803708732
+    },
+    {
+      "scene": "PlaytableP",
+      "mae_valid_predictions_px": 1.066779613494873,
+      "valid_prediction_fraction_on_gt": 0.7562076601971557,
+      "gt_valid_pixels": 306154,
+      "evaluated_pixels": 231516,
+      "match_seconds": 0.03787839901633561
+    },
+    {
+      "scene": "Recycle",
+      "mae_valid_predictions_px": 1.252957820892334,
+      "valid_prediction_fraction_on_gt": 0.7677516297697832,
+      "gt_valid_pixels": 344067,
+      "evaluated_pixels": 264158,
+      "match_seconds": 0.038838105043396354
+    },
+    {
+      "scene": "Shelves",
+      "mae_valid_predictions_px": 1.8687719106674194,
+      "valid_prediction_fraction_on_gt": 0.7135014363230131,
+      "gt_valid_pixels": 328965,
+      "evaluated_pixels": 234717,
+      "match_seconds": 0.041296925162896514
+    },
+    {
+      "scene": "Teddy",
+      "mae_valid_predictions_px": 0.724172055721283,
+      "valid_prediction_fraction_on_gt": 0.6711101133412616,
+      "gt_valid_pixels": 164812,
+      "evaluated_pixels": 110607,
+      "match_seconds": 0.01702017313800752
+    },
+    {
+      "scene": "Vintage",
+      "mae_valid_predictions_px": 1.3073827028274536,
+      "valid_prediction_fraction_on_gt": 0.675126168182853,
+      "gt_valid_pixels": 338239,
+      "evaluated_pixels": 228354,
+      "match_seconds": 0.03906636708416045
+    }
+  ]
+}

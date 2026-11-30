@@ -1,0 +1,10 @@
+{
+  "B0_abs_rel": 0.11454090755432844,
+  "B1_abs_rel": 0.10204420835406318,
+  "selected_candidate": "B5",
+  "selected_abs_rel": 0.08929257765156004,
+  "oracle_abs_rel": 0.06038316231027291,
+  "scale_error_share_of_B0": 0.47282448166710844,
+  "oracle_gap_removed_by_selected": 0.4661997981819546,
+  "note": "Oracle uses per-image test GT scale and is an upper-bound diagnostic only."
+}

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv*/
+data/
+checkpoints/
+third_party/
+experiments/
+*.npz
+*.npy
+*.mat
+*.pth
+*.safetensors
+.DS_Store
