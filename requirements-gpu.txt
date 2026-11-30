@@ -1,16 +1,25 @@
-# Tested with Python 3.12 + PyTorch 2.4.1+cu121 on NVIDIA RTX 5880 Ada Generation
-numpy==1.26.4
-scipy>=1.11
-h5py>=3.10
-opencv-python>=4.9
-matplotlib>=3.8
-Pillow>=10.0
-huggingface-hub>=0.23
-safetensors>=0.4
-timm>=1.0
-einops>=0.7
+# Direct runtime dependencies pinned to the saved Linux Python 3.12.3 environment.
+# Install Torch 2.4.1 + torchvision 0.19.1 from the cu121 index first (README).
+# Full original freeze is in environment/; this is not a new clean-install validation.
+numpy==2.5.4
+scipy==1.18.1
+h5py==3.16.0
+opencv-python==5.0.0.93
+matplotlib==3.11.2
+pillow==13.0.0
+huggingface_hub==2.4.0
+safetensors==0.8.0
+timm==1.0.31
+einops==0.8.2
 easydict==1.14
 decord==0.6.0
-imageio>=2.34
+ImageIO==2.38.1
 imageio-ffmpeg==0.8.1
-tqdm>=4.66
+tqdm==4.70.1
+wandb==0.31.0
+pandas==3.1.1
+tables==3.11.1
+tabulate==0.10.0
+termcolor==3.3.0
+trimesh==5.2.1
+protobuf==7.36.2

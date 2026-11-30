@@ -1,6 +1,7 @@
-numpy>=1.26,<2.0
-opencv-python>=4.9
-scipy>=1.11
-h5py>=3.10
-matplotlib>=3.8
-Pillow>=10.0
+# Recorded server numerical stack; no GPU needed for these scripts.
+numpy==2.5.4
+opencv-python==5.0.0.93
+scipy==1.18.1
+h5py==3.16.0
+matplotlib==3.11.2
+pillow==13.0.0
