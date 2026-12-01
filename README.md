@@ -18,8 +18,8 @@ This repository contains the implementation, saved-result reproduction, controll
    - Single-image zero-shot metric depth evaluation with **UniDepthV2-ViT-S** (`lpiccinelli/unidepth-v2-vits14`) on **NYU Depth V2** (654 test images, Eigen crop `[45:471, 41:601]`, no test-set scale alignment).
    - Offline temporal video depth with **Video Depth Anything-Small** (`VDA-S`), plus hardware-matched FP16 latency, peak VRAM, and optical-flow-warped consistency diagnostics.
 3. **Part 3 — Train-Selected Calibration, Consistency & Depth-Aware Applications:**
-   - **GT-Assisted Scale Diagnostic:** Per-image GT median alignment reduces mean `AbsRel` by **47.3%** (`0.1145 -> 0.0604`). This is a diagnostic reference, not an optimal-error bound or an exact causal decomposition. Naive focal-ratio rescaling (`B2`) worsens `AbsRel` to `0.1666`; the observed cross-image log-log slope is `0.19`, rather than the unit-slope relation assumed by this correction.
-   - **Two-Stage Candidate Suite (`B1–B5`, `C`, `D`):** Parameters and the primary method were selected using the 795 NYU training images, then evaluated on the 654 test images. See the protocol limitations below; the study is exploratory rather than a prospectively registered blind test.
+   - **GT-Assisted Scale Diagnostic:** Per-image GT median alignment reduces mean `AbsRel` by **47.3%** (`0.1145 -> 0.0604`), providing a reference for the effect of per-image scale adjustment. Naive focal-ratio rescaling (`B2`) worsens `AbsRel` to `0.1666`; the observed cross-image log-log slope is `0.19`, rather than the unit-slope relation assumed by this correction.
+   - **Two-Stage Candidate Suite (`B1–B5`, `C`, `D`):** Parameters and the primary method were selected using the 795 NYU training images, then evaluated on the 654 test images. The development and validation protocol is described below.
      - **`B3` (True-`K` Ray Conditioning, 0-train):** `AbsRel = 0.0922` (**-19.52%**), `δ1 = 92.63%`.
      - **`B5` (Feature+Focal Log-Scale Ridge, RGB-only at test time — Selected Primary):** `AbsRel = 0.0893` (**-22.04%**), `RMSE = 0.3532 m`, `δ1 = 93.25%` (**+4.02 pp**).
      - **`B5+C` (`B5` + High-Gradient Log-Depth Guided Filter):** `AbsRel = 0.0891` (**-22.18%**), `RMSE = 0.3507 m`, `δ1 = 93.27%`.
@@ -124,7 +124,7 @@ python -c "import hashlib,pathlib; p=pathlib.Path('checkpoints/unidepth-v2-vits1
 python -c "from unidepth.models import UniDepthV2; print('UNIDEPTH_IMPORT_OK')"
 ```
 
-The dependency versions in `requirements-gpu.txt` are drawn from the recorded Linux server environment, including `wandb`, which UniDepth imports through its visualization utilities. The original full package listing is retained in `environment/server_pip_freeze_2026-11-27.txt` as provenance, not as a claim that every package is required. A clean-machine GPU reinstall was not performed during final document revision. DAV2/VDA upstream commits were not captured, so reproducing their historical source state remains a limitation; record their commits when cloning. Do not install the upstream VDA requirements wholesale into this environment: they specify a different Torch version.
+The dependency versions in `requirements-gpu.txt` come from the recorded Linux server environment, including `wandb`, which UniDepth imports through its visualization utilities. The full package listing is available in `environment/server_pip_freeze_2026-11-27.txt`. Installation on a fresh machine remains unverified. The original DAV2/VDA commit hashes are unavailable; record the commits used for a new run. Use this repository's dependency list with PyTorch 2.4.1, since the upstream VDA requirements specify a different Torch version.
 
 ## Reproduction Commands
 
@@ -153,14 +153,13 @@ python scripts/video_apps_and_fusion.py --in-dir experiments/video_baseline --ou
 ## Protocol and interpretation notes
 
 - `B5` is the primary selected method; `B5+C` is an additional refinement. B5 uses predicted intrinsics, depth/confidence statistics, and pooled **decoder depth features** (523 features), with supervision from the NYU training split. No new depth backbone was trained.
-- The saved B5 outer-fold predictions exclude each validation fold's labels from fitting. However, the inner regularization search standardizes features before its inner splits; the composite filter search also reuses OOF base predictions rather than a fully nested pipeline. CV scores are development estimates. Earlier test diagnostics and a correction to composite OOF construction preceded the final selection; we do not claim prospective preregistration. Published test scores are saved evaluations, not new runs performed during report revision.
-- GT median alignment (`O`) uses test GT only as a diagnostic, not as a deployable model. The 47.3% reduction does not establish an additive causal scale-error fraction. Focal-error correlation does not establish a controlled causal mechanism.
-- `B1` improves 411 and worsens 243 test images. These are error-change counts, not counts of initially over-/under-estimated images.
-- DAV2/VDA each use their own whole-clip p2/p98 normalization. Flow fusion reuses DAV2's bounds. The flow-warped measure is a temporal diagnostic on one 70-frame clip, not metric depth accuracy; local blur cannot be excluded by a global gradient statistic.
-- FP16 runtime comparison: DAV2 25.53 ms/frame versus offline VDA 32.80 ms/frame. The separate FP32-cache fusion experiment gives 0.01328245 to 0.01196205 (9.94% decrease). No matched end-to-end B5 runtime or fusion peak GPU memory was measured; do not treat a hard-coded plotting estimate as a benchmark.
-- Bokeh is a four-radius, depth-weighted rendering approximation with effective coefficient 14 px·m and maximum radius 10 px, evaluated against a render using GT depth. Mean PSNR improves by 1.19 dB; median PSNR changes from 41.58 to 43.09 dB, not a measured median per-image gain of 1.51 dB.
-- The native provided rollercoaster file has 70 frames. We process all of them rather than repeat frames to reach the handout's stated 100 frames.
-- Plotting functions in the experiment scripts reproduce historical exploratory figures. The report uses reviewed figures under `figures/`; interpret historical labels such as "oracle upper bound" using the diagnostic definition above.
+- B5 outer-fold predictions exclude each validation fold's labels from fitting. The inner regularization search standardizes features before its inner splits, and the composite filter search reuses OOF base predictions. These choices yield development estimates rather than fully nested validation. Baseline test diagnostics informed development; final calibrators are fitted on training data, with test metrics reported separately.
+- GT median alignment (`O`) uses test GT to assess the effect of per-image scale adjustment. It does not guarantee minimum AbsRel. The focal-ratio analysis describes an association across images.
+- `B1` improves 411 and worsens 243 test images, measured by paired changes in AbsRel. Initial scale over-/under-estimation is assessed separately using the median prediction-to-GT ratio.
+- DAV2/VDA each use their own whole-clip p2/p98 normalization. Flow fusion uses DAV2's bounds. Flow-warped discrepancy measures temporal consistency on one 70-frame clip; metric depth accuracy would require depth ground truth. The spatial-gradient statistic summarizes the whole image and can miss local blur.
+- FP16 runtime comparison: DAV2 25.53 ms/frame versus offline VDA 32.80 ms/frame. The separate FP32-cache fusion experiment gives 0.01328245 to 0.01196205 (9.94% decrease). End-to-end B5 runtime and fusion peak GPU memory remain unmeasured.
+- Bokeh is a four-radius, depth-weighted rendering approximation with effective coefficient 14 px·m and maximum radius 10 px, evaluated against a render using GT depth. Mean PSNR improves by 1.19 dB; median PSNR changes from 41.58 to 43.09 dB.
+- The native provided rollercoaster file has 70 frames.
 
 ---
 

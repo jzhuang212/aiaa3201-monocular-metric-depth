@@ -1,6 +1,6 @@
 # Direct runtime dependencies pinned to the saved Linux Python 3.12.3 environment.
 # Install Torch 2.4.1 + torchvision 0.19.1 from the cu121 index first (README).
-# Full original freeze is in environment/; this is not a new clean-install validation.
+# Full recorded package listing: environment/server_pip_freeze_2026-11-27.txt.
 numpy==2.5.4
 scipy==1.18.1
 h5py==3.16.0
